@@ -1,10 +1,10 @@
 # Features
 
-- [SignIn Google](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#signin-google-with-firebase-authentication)
-- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#check-signed-in-status)
-- [Gets signed in account](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#gets-signed-in-firebaseuser)
-- [SignOut current account](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#signout-current-user)
-- [Check and show OneTap UI](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#check-and-show-onetap-ui)
+- [SignIn Google](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication#signin-google)
+- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication#check-signed-in-status)
+- [Gets signed in account](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication#gets-signed-in-account)
+- [SignOut current account](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication#signout-current-account)
+- [Check and show OneTap UI](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication#check-and-show-onetap-ui)
 
 # Installation
 
@@ -68,9 +68,9 @@ fun onClick(view: View) {
 ```
 ### Sequence diagram
 
+![googleStandard](https://user-images.githubusercontent.com/49388417/220823713-74734a22-9bc4-424d-8a37-c2dcc9189a9c.png)
 
 ## Check signed in status
-To verify the current signed in status
 ```kt
 fun isSignedIn(): Boolean {
     return GoogleStandardAuth.isSignedIn()
@@ -107,7 +107,7 @@ fun showOneTapSignIn() {
     GoogleStandardAuth.showOneTapSignIn()
 }
 ```
-To know when user cancel the OneTap Sign-in process
+To know whenever user cancel the OneTap Sign-in process
 ```kt
     oneTapSignInCallback = object : OneTapSignInCallback {
          override fun onResult(credential: SignInCredential?, error: Throwable?) {
@@ -121,6 +121,8 @@ To know when user cancel the OneTap Sign-in process
 - If a user cancels several OneTap UI prompts in a row, the One Tap client will not prompt the user for the next 24 hours.
 - In development mode, you can reset the cooldown by clearing Google Play services' app storage.
 ### Sequence diagram
+
+![googleStandardOneTap](https://user-images.githubusercontent.com/49388417/220831446-8fc155e4-90b7-472e-b94a-b046449b11d6.png)
 
 # Documentation
 ## [GoogleConfig](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/googleauth/src/main/java/com/sun/auth/google/standard/GoogleConfig.kt)
