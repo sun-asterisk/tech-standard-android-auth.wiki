@@ -136,7 +136,7 @@ fun signOut() {
 | enableAppEvent: Boolean         | Sets auto logging events flag, default true       |
 | useFacebookLoginButton: Boolean | Sets flag use Facebook LoginButton, default false |
 
-## [FacebookFirebaseAuth](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/facebookauth/src/main/java/com/sun/auth/facebook/standard/FacebookStandardAuth.kt)
+## [FacebookStandardAuth](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/facebookauth/src/main/java/com/sun/auth/facebook/standard/FacebookStandardAuth.kt)
 | **Method**                                         | **Purpose**                                    |
 |----------------------------------------------------|------------------------------------------------|
 | fun signIn(): Unit                                 | Start SignIn process                           |
