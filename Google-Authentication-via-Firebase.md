@@ -59,6 +59,9 @@ fun onClick(view: View) {
    GoogleFirebaseAuth.signIn()
 }
 ```
+### Sequence diagram
+
+![googlefirebase](https://user-images.githubusercontent.com/49388417/220817899-da12d365-a724-47c7-aa46-835aa3ae67ad.png)
 
 ## Check signed in status
 To verify the current signed in status
@@ -101,6 +104,8 @@ initGoogleAuth(...) {
 ### Notes
 - If a user cancels several OneTap UI prompts in a row, the One Tap client will not prompt the user for the next 24 hours.
 - In development mode, you can reset the cooldown by clearing Google Play services' app storage.
+### Sequence diagram
+![googleFirebaseOneTap](https://user-images.githubusercontent.com/49388417/220819043-aec0da99-5b95-45bc-9c2d-fd7fcf1aeef3.png)
 
 # Documentation
 ## [GoogleConfig](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/googlefirebaseauth/src/main/java/com/sun/auth/google/firebase/GoogleConfig.kt)
