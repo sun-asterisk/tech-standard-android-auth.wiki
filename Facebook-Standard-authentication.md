@@ -1,10 +1,10 @@
 # Features
 
-- [SignIn Facebook](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signin-facebook-with-firebase-authentication)
-- [SingIn via Facebook LoginButton](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signin-via-facebook-loginbutton)
-- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#check-signed-in-status)
-- [Gets Facebook Token or Profile](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#gets-facebook-token-or-profile)
-- [SignOut current user](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signout-current-user)
+- [SignIn Facebook](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication#signin-facebook)
+- [SingIn via Facebook LoginButton](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication#signin-via-facebook-loginbutton)
+- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication#check-signed-in-status)
+- [Gets Facebook Token or Profile](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication#gets-facebook-token-or-profile)
+- [SignOut current user](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication#signout-current-user)
 
 # Installation
 ## Prerequisites
@@ -122,15 +122,6 @@ fun getFacebookProfile(): Profile? {
 ```kt
 fun signOut() {
     FacebookStandardAuth.signOut()
-}
-```
-## Gets Firebase Multiple Auth Providers UserInfo
-You can allow users to sign in to your app using [multiple authentication providers](https://firebase.google.com/docs/auth/android/account-linking) by linking auth provider credentials to an existing user account. Users are identifiable by the same Firebase user ID regardless of the authentication provider they used to sign in. For example, a user who signed in with a password can link a Google account and sign in with either method in the future. Or, an anonymous user can link a Facebook account and then, later, sign in with Facebook to continue using your app.
-
-To get the UserInfo of linked account 
-```kt
-fun getUserInfo(): UserInfo? {
-    return FacebookFirebaseAuth.getLinkedAccounts(PROVIDER_FACEBOOK)
 }
 ```
 # Documentation
