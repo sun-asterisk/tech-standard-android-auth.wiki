@@ -149,7 +149,7 @@ fun getUserInfo(): UserInfo? {
 }
 ```
 # Documentation
-## [FacebookConfig]()
+## [FacebookConfig](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/facebookfirebaseauth/src/main/java/com/sun/auth/facebook/firebase/FacebookConfig.kt)
 | **Method/field**                | **Purpose**                                       |
 |---------------------------------|---------------------------------------------------|
 | appId: String                   | Facebook application id                           |
@@ -159,7 +159,7 @@ fun getUserInfo(): UserInfo? {
 | enableAppEvent: Boolean         | Sets auto logging events flag, default true       |
 | useFacebookLoginButton: Boolean | Sets flag use Facebook LoginButton, default false |
 
-## [FacebookFirebaseAuth]()
+## [FacebookFirebaseAuth](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/facebookfirebaseauth/src/main/java/com/sun/auth/facebook/firebase/FacebookFirebaseAuth.kt)
 | **Method**                                         | **Purpose**                                    |
 |----------------------------------------------------|------------------------------------------------|
 | fun signIn(): Unit                                 | Start SignIn process                           |
