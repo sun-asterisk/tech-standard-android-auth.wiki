@@ -1,12 +1,12 @@
 # Features
 
 - [SignIn Facebook with Firebase Authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signin-facebook-with-firebase-authentication)
-- [SingIn via Facebook LoginButton]()
-- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#check-signed-in-status)
-- [Gets signed in FirebaseUser](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#gets-signed-in-firebaseuser)
-- [Gets Facebook Token or Profile]()
-- [SignOut current user](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#signout-current-user)
-- [Gets Firebase Multiple Auth Providers UserInfo](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase#gets-firebase-multiple-auth-providers-userinfo)
+- [SingIn via Facebook LoginButton](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signin-via-facebook-loginbutton)
+- [Check signed in status](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#check-signed-in-status)
+- [Gets signed in FirebaseUser](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#gets-signed-in-firebaseuser)
+- [Gets Facebook Token or Profile](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#gets-facebook-token-or-profile)
+- [SignOut current user](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#signout-current-user)
+- [Gets Firebase Multiple Auth Providers UserInfo](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase#gets-firebase-multiple-auth-providers-userinfo)
 
 # Installation
 ## Prerequisites
@@ -104,6 +104,11 @@ FacebookFirebaseAuth.setLoginButton(binding.facebookSignIn)
 ```
 
 **Note:** SignIn via Facebook LoginButton, you do not need to call `SignIn()` method.
+
+### Sequence diagram
+
+![facebookfirebase](https://user-images.githubusercontent.com/49388417/220840531-e53c267d-0b22-4aac-898e-511197bb5dec.png)
+
 ## Check signed in status
 
 ```kt
