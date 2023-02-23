@@ -100,6 +100,7 @@ FacebookFirebaseAuth.setLoginButton(binding.facebookSignIn)
 
 ### Sequence diagram
 
+![facebookstandard](https://user-images.githubusercontent.com/49388417/220843814-6c200c48-9a19-4e48-91a6-86f7b907cdb9.png)
 
 ## Check signed in status
 
