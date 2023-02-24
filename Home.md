@@ -1,1 +1,46 @@
 Welcome to the tech-standard-android-auth wiki!
+
+This is repo contains multiple helper modules which help you quickly adapt your Authentication
+process to your application.<br>
+See [sample code](app/src/main/java/com/sun/auth/sample) & each library module for more detail.
+
+## [Authentication with credential](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Credential-authentication)
+This [credential auth library](https://github.com/sun-asterisk/tech-standard-android-auth/tree/develop/credentialauth) 
+provides a simple way to help you easy to handle credential authentication and token management.
+Some of features are `signIn`, `signOut`, `refreshToken`...
+
+## [Authentication with Google](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication)
+There are 2 small libraries built on top of `Firebase authentication` and `Google Sign-In SDK` for android.
+1. With [Firebase authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase)
+you can manage the authentication result from Firebase. 
+2. With [Google Standard authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication)
+you get the GoogleSignInAccount result directly from Google, and provide signIn info to your BackEnd.
+
+## [Authentication with Facebook](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication)
+Same with Google, the 2 libraries built on top of `Firebase authentication` and `Facebook SDK` for android.
+1. With [Firebase authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Authentication-via-Firebase)
+you can manage the authentication result from Firebase.
+2. With [Facebook Standard authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication)
+you get the result directly from Facebook, and provide signIn info to your BackEnd.
+
+## Getting start
+From project `build.gradle` (or `settings.gradle`), add Jitpack maven
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+Then add required dependencies to your `app/build.gradle`
+```groovy
+dependencies {
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}" // required
+    
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:credentialauth:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:googleauth:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:googlefirebaseauth:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:facebookauth:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:facebookfirebaseauth:${latest_version}"
+}
+```
+
+For more installation detail, read library wiki.
