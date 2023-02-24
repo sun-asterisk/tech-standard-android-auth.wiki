@@ -23,7 +23,7 @@ you can manage the authentication result from Firebase.
 2. With [Facebook Standard authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication)
 you get the result directly from Facebook, and provide signIn info to your BackEnd.
 
-## Getting start
+## Getting started
 From project `build.gradle` (or `settings.gradle`), add Jitpack maven
 ```groovy
 repositories {
