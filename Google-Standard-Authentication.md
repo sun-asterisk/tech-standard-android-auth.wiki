@@ -12,8 +12,20 @@
 - Android 23+
 - Before you start, [Configure a Google API Console project and set up your Android Studio project](https://developers.google.com/identity/sign-in/android/start-integrating).
 
-## Steps
-- TODO()
+## Add library
+From project `build.gradle` (or `settings.gradle`), add Jitpack maven
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+Add these dependencies to your `app/build.gradle`
+```groovy
+dependencies {
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:googleauth:${latest_version}"
+}
+```
 
 # Usage
 
