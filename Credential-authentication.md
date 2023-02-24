@@ -12,13 +12,25 @@
 - Android 23+
 
 ## Steps
-- TODO()
+From project `build.gradle` (or `settings.gradle`), add Jitpack maven
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+Add these dependencies to your `app/build.gradle`
+```groovy
+dependencies {
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:credentialauth:${latest_version}"
+}
+```
 
 # Usage
 
 ## SignIn with provided credentials
 
-There are 3 steps for signIn with username & password using `Credentials` module.
+There are 3 steps for signIn with username & password using `CredentialsAuth` module.
 
 ### Create your token model extends from [AuthToken](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/credentialauth/src/main/java/com/sun/auth/credentials/repositories/model/AuthToken.kt)
 
