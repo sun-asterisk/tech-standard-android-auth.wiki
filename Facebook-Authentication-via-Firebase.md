@@ -31,8 +31,20 @@ read [Facebook documents](https://developers.facebook.com/docs/) for detail. Dep
 [Facebook data you request from people using Facebook Login](https://developers.facebook.com/docs/permissions/reference#login_permissions)
 , you may need to submit your app for review prior to launch.
 
-## Steps
-- TODO()
+## Add library
+From project `build.gradle` (or `settings.gradle`), add Jitpack maven
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+Add these dependencies to your `app/build.gradle`
+```groovy
+dependencies {
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:facebookauth:${latest_version}"
+}
+```
 # Usage
 ## SignIn Facebook with Firebase Authentication
 
