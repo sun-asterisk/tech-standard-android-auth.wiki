@@ -13,8 +13,20 @@
 - Android 23+
 - Before you start using Google Authentication via Firebase, you must [Add Firebase to your project](https://firebase.google.com/docs/android/setup).
 
-## Steps
-- TODO()
+## Add library
+From project `build.gradle` (or `settings.gradle`), add Jitpack maven
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+Add these dependencies to your `app/build.gradle`
+```groovy
+dependencies {
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:googlefirebaseauth:${latest_version}"
+}
+```
 
 # Usage
 
