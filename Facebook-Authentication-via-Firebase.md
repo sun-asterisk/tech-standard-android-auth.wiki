@@ -42,7 +42,7 @@ Add these dependencies to your `app/build.gradle`
 ```groovy
 dependencies {
     implementation "com.github.sun-asterisk.tech-standard-android-auth:core:${latest_version}"
-    implementation "com.github.sun-asterisk.tech-standard-android-auth:facebookauth:${latest_version}"
+    implementation "com.github.sun-asterisk.tech-standard-android-auth:facebookfirebaseauth:${latest_version}"
 }
 ```
 # Usage
