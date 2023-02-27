@@ -5,7 +5,7 @@ process to your application.<br>
 See [sample code](app/src/main/java/com/sun/auth/sample) & each library module for more detail.
 
 ## [Authentication with credentials](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Credential-authentication)
-This [Credential auth library](https://github.com/sun-asterisk/tech-standard-android-auth/tree/master/credentialsauth) 
+This [Credentials auth library](https://github.com/sun-asterisk/tech-standard-android-auth/tree/master/credentialsauth) 
 provides a simple way to help you easy to handle credentials authentication and token management.
 Some of features are `signIn`, `signOut`, `refreshToken`...
 
