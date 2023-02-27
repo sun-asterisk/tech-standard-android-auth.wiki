@@ -65,7 +65,7 @@ initCredentialsAuth(
 }
 ```
 
-You can add more configurations, see [`CredentialsAuth.Builder`](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/credentialsauth/src/main/java/com/sun/auth/credentials/CredentialsAuthConfig.kt)
+You can add more configurations, see [`CredentialsAuthConfig`](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Credentials-authentication#credentialsauthconfig)
 
 ### Call your signIn API to get result.
 
@@ -141,7 +141,7 @@ fun refreshToken() {
 
 There are 2 steps to achieve this
 
-#### Build refresh token request when token is updated via `CredentialsAuthConfig`, see [create configurations](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Credential-authentication#create-configuration-for-credentialsauth-via-builder)
+#### Build refresh token request when token is updated via `CredentialsAuthConfig`, see [create configurations](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Credentials-authentication#create-configuration-for-credentialsauthconfig)
 
 ```kt
 initCredentialsAuth(...) {
