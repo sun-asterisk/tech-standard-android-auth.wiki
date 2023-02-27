@@ -123,7 +123,7 @@ To know whenever user cancel the OneTap Sign-in process
 ```kt
     oneTapSignInCallback = object : OneTapSignInCallback {
          override fun onResult(credential: SignInCredential?, error: Throwable?) {
-              if (error is ApiException && error.statusCode == CommonStatusCodes.CANCELED) {
+              if (error is CancellationAuthException) {
                   // memorize this 
               }
          }
