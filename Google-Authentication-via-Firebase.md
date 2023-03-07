@@ -72,8 +72,52 @@ fun onClick(view: View) {
 }
 ```
 ### Sequence diagram
-
-![googlefirebase](https://user-images.githubusercontent.com/49388417/220817899-da12d365-a724-47c7-aa46-835aa3ae67ad.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant GoogleFirebaseAuth
+    note over GoogleFirebaseAuth: GoogleFirebaseAuth Module
+    participant Google
+    participant Firebase
+    Application->>GoogleFirebaseAuth: check isSignedIn()
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                GoogleFirebaseAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        GoogleFirebaseAuth-->>Application: 
+    end
+    Application->>GoogleFirebaseAuth: send signIn() request
+    GoogleFirebaseAuth-->>Application: launch SignIn UI
+    Application->>Application: Input Account
+    Application->>Google: request SignIn
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Google-->>GoogleFirebaseAuth: return error
+                GoogleFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Google-->>GoogleFirebaseAuth: return SignIn Credentials
+    end
+    GoogleFirebaseAuth->>Firebase: request signIn Firebase with Google Credentials
+    Firebase->>Firebase: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Firebase-->>GoogleFirebaseAuth: return error
+                GoogleFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Firebase-->>GoogleFirebaseAuth: return AuthResult
+        GoogleFirebaseAuth-->>Application: Callback AuthResult
+    end
+```
 
 ## Check signed in status
 To verify the current signed in status
@@ -117,7 +161,54 @@ initGoogleAuth(...) {
 - If a user cancels several OneTap UI prompts in a row, the One Tap client will not prompt the user for the next 24 hours.
 - In development mode, you can reset the cooldown by clearing Google Play services' app storage.
 ### Sequence diagram
-![googleFirebaseOneTap](https://user-images.githubusercontent.com/49388417/220819043-aec0da99-5b95-45bc-9c2d-fd7fcf1aeef3.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant GoogleFirebaseAuth
+    note over GoogleFirebaseAuth: GoogleFirebaseAuth Module
+    participant Google
+    participant Firebase
+    Application->>Application: onCreate
+    Application-->>GoogleFirebaseAuth: lifecycle callback
+    GoogleFirebaseAuth->>Firebase: check SignIn status
+    Firebase->>GoogleFirebaseAuth: response status
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                GoogleFirebaseAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        GoogleFirebaseAuth-->>Application: launch OneTap UI
+    end
+    Application->>Application: Choose Account
+    Application->>Google: request SignIn
+    Google->>Google: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Google-->>GoogleFirebaseAuth: return error
+                GoogleFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Google-->>GoogleFirebaseAuth: return SignIn Credentials
+    end
+    GoogleFirebaseAuth->>Firebase: request signIn Firebase with Google Credentials
+    Firebase->>Firebase: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Firebase-->>GoogleFirebaseAuth: return error
+                GoogleFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Firebase-->>GoogleFirebaseAuth: return AuthResult
+        GoogleFirebaseAuth-->>Application: Callback AuthResult
+    end
+```
 
 # Documentation
 ## [GoogleConfig](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/googlefirebaseauth/src/main/java/com/sun/auth/google/firebase/GoogleConfig.kt)
