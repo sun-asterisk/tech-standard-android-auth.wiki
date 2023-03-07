@@ -80,7 +80,43 @@ fun onClick(view: View) {
 ```
 ### Sequence diagram
 
-![googleStandard](https://user-images.githubusercontent.com/49388417/220823713-74734a22-9bc4-424d-8a37-c2dcc9189a9c.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant GoogleStandardAuth
+    note over GoogleStandardAuth: GoogleAuth Module
+    participant Google
+    Application->>GoogleStandardAuth: Check Signed status
+    GoogleStandardAuth->>Google: check SignIn status
+    Google-->>GoogleStandardAuth: response status
+    GoogleStandardAuth-->>Application: response status
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                GoogleStandardAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        GoogleStandardAuth-->>Application: 
+    end
+    Application->>GoogleStandardAuth: send signIn() request
+    GoogleStandardAuth-->>Application: launch signIn UI
+    Application->>Application: Input Account
+    Application->>Google: request SignIn
+    Google->>Google: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Google-->>GoogleStandardAuth: return error
+                GoogleStandardAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Google-->>GoogleStandardAuth: return GoogleSignInAccount
+        GoogleStandardAuth-->>Application: Callback GoogleSignInAccount
+    end
+```
 
 ## Check signed in status
 ```kt
@@ -133,8 +169,43 @@ To know whenever user cancel the OneTap Sign-in process
 - If a user cancels several OneTap UI prompts in a row, the One Tap client will not prompt the user for the next 24 hours.
 - In development mode, you can reset the cooldown by clearing Google Play services' app storage.
 ### Sequence diagram
-
-![googleStandardOneTap](https://user-images.githubusercontent.com/49388417/220831446-8fc155e4-90b7-472e-b94a-b046449b11d6.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant GoogleStandardAuth
+    note over GoogleStandardAuth: GoogleAuth Module
+    participant Google
+    Application->>Application: onCreate
+    Application-->>GoogleStandardAuth: lifecycle callback
+    GoogleStandardAuth->>Google: check SignIn status
+    Google->>GoogleStandardAuth: response status
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                GoogleStandardAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        GoogleStandardAuth-->>Application: 
+        Application->>GoogleStandardAuth: request launch OneTap UI
+        GoogleStandardAuth-->>Application: launch OneTap UI
+    end
+    Application->>Application: Choose Account
+    Application->>Google: request SignIn
+    Google->>Google: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Google-->>GoogleStandardAuth: return error
+                GoogleStandardAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Google-->>GoogleStandardAuth: return SignIn Credentials
+        GoogleStandardAuth-->>Application: Callback SignIn Credentials
+    end
+```
 
 # Documentation
 ## [GoogleConfig](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/googleauth/src/main/java/com/sun/auth/google/standard/GoogleConfig.kt)
