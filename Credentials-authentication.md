@@ -85,9 +85,33 @@ fun signIn(username: String, password: String) {
 ```
 
 ### Sequence diagram
-
-![signin](https://user-images.githubusercontent.com/49388417/220601118-7b1b9033-d8df-484d-8dcf-9e1edf4b41f3.png)
-
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant CredentialsAuth
+    participant AuthRepository
+    note over CredentialsAuth, AuthRepository: CredentialsAuth Module
+    participant Server
+    Application->>CredentialsAuth: send SignIn() request
+    CredentialsAuth->>AuthRepository: forward SignIn() request
+    AuthRepository->>Server: call SignIn
+    Server->>Server: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Server-->>AuthRepository: return error
+                AuthRepository-->>CredentialsAuth: forward error
+                CredentialsAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Server-->>AuthRepository: return Token
+        AuthRepository->>AuthRepository: save Token
+        AuthRepository-->>CredentialsAuth: forward Token
+        CredentialsAuth-->>Application: Callback Token
+    end
+```
 ## Refresh token
 
 ### Refresh token manually
@@ -168,9 +192,36 @@ client = OkHttpClient().newBuilder()
 ```
 
 #### Sequence diagram
-
-![refreshToken](https://user-images.githubusercontent.com/49388417/220600537-88000b5d-05b6-4d52-ba2c-368316443888.png)
-
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant TokenAuthenticator
+    note over TokenAuthenticator: CredentialsAuth Module
+    participant Server
+    Application->>Application: Setup OkHttp Client
+    note over Application: add TokenAuthenticator <br> into OkHttp Client
+    Application->>Server: send API Request(1)
+    Server->>Server: Handle Request
+    critical Token is expired error
+        Server-->>TokenAuthenticator: 
+        loop Util reaches refresh limit time <br> or refreshToken Success
+            TokenAuthenticator->>TokenAuthenticator: get saved RefreshToken
+            TokenAuthenticator->>Server: send refreshToken() request
+            Server->>Server: Handle Request
+            alt refreshToken Error 
+                Server-->>TokenAuthenticator: return Error
+            else refreshToken Success
+                Server-->>TokenAuthenticator: return new Token
+            end
+        end
+        TokenAuthenticator->>TokenAuthenticator: Save new Token
+        TokenAuthenticator->>TokenAuthenticator: Update Token to API Request(1)
+        TokenAuthenticator->>Server: Resend API Request(1)
+        Server->>Server: Handle Request
+        Server-->>Application: return response API Request(1)
+    end
+```
 ## Local check you are logged in or not.
 
 Just simply call this method
