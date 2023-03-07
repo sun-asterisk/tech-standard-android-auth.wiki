@@ -119,10 +119,9 @@ sequenceDiagram
     participant FacebookStandardAuth
     note over FacebookStandardAuth: FacebookAuth Module
     participant Facebook
-    Application->>Application: onCreate
-    Application-->>FacebookStandardAuth: check SignIn status
+    Application->>FacebookStandardAuth: check SignIn status
     FacebookStandardAuth->>Facebook: check SignIn status
-    Facebook->>FacebookStandardAuth: response status
+    Facebook-->>FacebookStandardAuth: response status
     alt is Signed In
         rect rgb(0, 0, 255, .1)
             break when is SignedIn
