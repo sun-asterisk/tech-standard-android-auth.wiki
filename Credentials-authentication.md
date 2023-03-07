@@ -253,6 +253,45 @@ CredentialsAuth.logout {
 ```
 
 # Documentation
+## Class diagram
+```mermaid
+classDiagram
+    class CredentialsAuthConfig {
+        
+    }
+    class CredentialsAuth {
+        -AuthRepository repository
+        -CredentialsAuthConfig config
+    }
+    class AuthRepository {
+        <<interface>>
+    }
+    class AuthRepositoryImpl {
+        -AuthRemoteDataSource remote
+        -AuthLocalDataSource local
+    }
+    class AuthRemoteDataSource {
+        -NonAuthApi api
+    }
+    class NonAuthApi {
+        <<interface>>
+    }
+    class AuthLocalDataSource {
+        -SharedPrefApi api
+    }
+    class SharedPrefApi {
+        <<interface>>
+    }
+    CredentialsAuthConfig *-- CredentialsAuth
+    AuthRepository *-- CredentialsAuth
+    AuthRepositoryImpl --|> AuthRepository
+    AuthRemoteDataSource *-- AuthRepositoryImpl
+    AuthLocalDataSource *-- AuthRepositoryImpl
+    NonAuthApi *--  AuthRemoteDataSource
+    SharedPrefApi *--  AuthLocalDataSource
+    SharedPrefApiImpl --|> SharedPrefApi
+```
+
 ## [CredentialsAuth](https://github.com/sun-asterisk/tech-standard-android-auth/blob/master/credentialsauth/src/main/java/com/sun/auth/credentials/CredentialsAuth.kt)
 
 | **Method**                                                                | **Purpose**                              |
