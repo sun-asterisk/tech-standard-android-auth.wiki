@@ -105,14 +105,48 @@ binding.facebookSignIn.permissions = listOf("email", "public_profile")
 ```
 ### Sets LoginButton 
 ```kt
-FacebookFirebaseAuth.setLoginButton(binding.facebookSignIn)
+FacebookStandardAuth.setLoginButton(binding.facebookSignIn)
 ```
 
 **Note:** SignIn via Facebook LoginButton, you do not need to call `SignIn()` method.
 
 ### Sequence diagram
 
-![facebookstandard](https://user-images.githubusercontent.com/49388417/220843814-6c200c48-9a19-4e48-91a6-86f7b907cdb9.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant FacebookStandardAuth
+    note over FacebookStandardAuth: FacebookAuth Module
+    participant Facebook
+    Application->>Application: onCreate
+    Application-->>FacebookStandardAuth: check SignIn status
+    FacebookStandardAuth->>Facebook: check SignIn status
+    Facebook->>FacebookStandardAuth: response status
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                FacebookStandardAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        FacebookStandardAuth-->>Application: 
+    end
+    Application->>FacebookStandardAuth: send SignIn() request
+    FacebookStandardAuth->>Facebook: request SignIn
+    Facebook->>Facebook: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Facebook-->>FacebookStandardAuth: return error
+                FacebookStandardAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Facebook-->>FacebookStandardAuth: return AccessToken
+        FacebookStandardAuth-->>Application: Callback AccessToken
+    end
+```
 
 ## Check signed in status
 
