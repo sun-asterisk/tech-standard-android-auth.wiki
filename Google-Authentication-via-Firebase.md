@@ -81,6 +81,8 @@ sequenceDiagram
     participant Google
     participant Firebase
     Application->>GoogleFirebaseAuth: check isSignedIn()
+    GoogleFirebaseAuth->>Firebase: check SignIn status
+    Firebase->>GoogleFirebaseAuth: response status
     alt is Signed In
         rect rgb(0, 0, 255, .1)
             break when is SignedIn
