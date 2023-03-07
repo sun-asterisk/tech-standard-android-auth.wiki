@@ -118,8 +118,52 @@ FacebookFirebaseAuth.setLoginButton(binding.facebookSignIn)
 **Note:** SignIn via Facebook LoginButton, you do not need to call `SignIn()` method.
 
 ### Sequence diagram
-
-![facebookfirebase](https://user-images.githubusercontent.com/49388417/220840531-e53c267d-0b22-4aac-898e-511197bb5dec.png)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Application
+    participant FacebookFirebaseAuth
+    note over FacebookFirebaseAuth: FacebookFirebaseAuth Module
+    participant Facebook
+    Application->>FacebookFirebaseAuth: check SignIn status
+    FacebookFirebaseAuth->>Firebase: check SignIn status
+    Firebase-->>FacebookFirebaseAuth: response status
+    alt is Signed In
+        rect rgb(0, 0, 255, .1)
+            break when is SignedIn
+                FacebookFirebaseAuth-->>Application: 
+            end
+        end
+    else is Not Signed In
+        FacebookFirebaseAuth-->>Application: 
+    end
+    Application->>FacebookFirebaseAuth: send SignIn() request
+    FacebookFirebaseAuth->>Facebook: request SignIn
+    Facebook->>Facebook: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Facebook-->>FacebookFirebaseAuth: return error
+                FacebookFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Facebook-->>FacebookFirebaseAuth: return AccessToken
+    end
+    FacebookFirebaseAuth->>Firebase: signIn Firebase with Credentials
+    Firebase->>Firebase: Handle Request
+    alt signIn process fails
+        rect rgb(0, 0, 255, .1)
+            break
+                Firebase-->>FacebookFirebaseAuth: return error
+                FacebookFirebaseAuth-->>Application: Callback error
+            end
+        end
+    else signIn Success
+        Firebase-->>FacebookFirebaseAuth: return AuthResult
+        FacebookFirebaseAuth-->>Application: Callback AuthResult
+    end
+```
 
 ## Check signed in status
 
