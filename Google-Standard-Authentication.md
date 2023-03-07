@@ -188,9 +188,9 @@ sequenceDiagram
         end
     else is Not Signed In
         GoogleStandardAuth-->>Application: 
-        Application->>GoogleStandardAuth: request launch OneTap UI
-        GoogleStandardAuth-->>Application: launch OneTap UI
     end
+    Application->>GoogleStandardAuth: request launch OneTap UI
+    GoogleStandardAuth-->>Application: launch OneTap UI
     Application->>Application: Choose Account
     Application->>Google: request SignIn
     Google->>Google: Handle Request
