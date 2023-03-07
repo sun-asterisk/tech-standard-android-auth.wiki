@@ -14,7 +14,7 @@ There are 2 small libraries built on top of `Firebase authentication` and `Googl
 1. With [Firebase authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase)
 you can manage the authentication result from Firebase. 
 2. With [Google Standard authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication)
-you get the GoogleSignInAccount result directly from Google, and provide signIn info to your BackEnd.
+you get the `GoogleSignInAccount` result directly from Google, and provide signIn info to your BackEnd.
 
 ## [Authentication with Facebook](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Facebook-Standard-authentication)
 Same with Google, the 2 libraries built on top of `Firebase authentication` and `Facebook SDK` for android.
