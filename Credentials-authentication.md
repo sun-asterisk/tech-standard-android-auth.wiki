@@ -185,10 +185,37 @@ fun buildRefreshTokenRequest(token: Token?): Request? {
 
 ```kt
 client = OkHttpClient().newBuilder()
-    .authenticator(TokenAuthenticator<Token>())
+    .authenticator(TokenAuthenticator<Token>(REFRESH_TOKEN_EXPIRED_ERROR_CODE))
     .addInterceptor(...)
     ...
     .build()
+```
+#### Listen event when refreshToken is expired
+
+When the `refreshToken` is expired, we can not use it anymore, user may need to re-signin again. To listen the event when `refreshToken` is expired, register `BroadcastReceiver` in your `Activity or Fragment`.
+```kt
+private val appIntentFilter = IntentFilter().apply {
+    addAction(ACTION_REFRESH_TOKEN_EXPIRED) // need this
+    // other actions
+}
+private val appBroadcastReceiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent?) {
+         when (intent?.action ?: return) {
+             ACTION_REFRESH_TOKEN_EXPIRED -> {
+                 // your logic here, For example: move to Login screen
+             }
+             // other actions
+         }
+    }
+}
+override fun onResume() {
+    super.onResume()
+    LocalBroadcastManager.getInstance(this).registerReceiver(appBroadcastReceiver, appIntentFilter)
+}
+override fun onPause() {
+    LocalBroadcastManager.getInstance(this).unregisterReceiver(appBroadcastReceiver)
+    super.onPause()
+}
 ```
 
 #### Sequence diagram
