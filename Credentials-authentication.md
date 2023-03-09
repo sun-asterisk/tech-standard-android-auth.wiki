@@ -54,7 +54,7 @@ From `Application` class, call `initCredentialsAuth` method
 
 ```kt
 initCredentialsAuth(
-    signInUrl = "http://10.0.5.78:8001/api/login",
+    signInUrl = "http://10.0.5.78:8001/api/login", // replace YOUR_FULL_LOGIN_URL
     authTokenClazz = Token::class.java,
 ) {
     authTokenChanged = object : AuthTokenChanged<Token> {
@@ -137,7 +137,7 @@ val json = JsonObject().apply { // using gson
 val requestBody = json.toString().toRequestBody(CredentialsAuth.JSON_MEDIA_TYPE)
 
 val refreshTokenRequest = Request.Builder()
-      .url("https://your.url/api/v1/auth_tokens")
+      .url("https://your.url/api/v1/auth_tokens") // replace YOUR_FULL_REFRESH_TOKEN_URL
       .put(requestBody)
     //.post(requestBody) 
     //.patch(requestBody)
@@ -195,7 +195,7 @@ client = OkHttpClient().newBuilder()
 When the `refreshToken` is expired, we can not use it anymore, user may need to re-signin again. To listen the event when `refreshToken` is expired, register `BroadcastReceiver` in your `Activity or Fragment`.
 ```kt
 private val appIntentFilter = IntentFilter().apply {
-    addAction(ACTION_REFRESH_TOKEN_EXPIRED) // need this
+    addAction(ACTION_REFRESH_TOKEN_EXPIRED) // need to listen this action
     // other actions
 }
 private val appBroadcastReceiver = object : BroadcastReceiver() {
