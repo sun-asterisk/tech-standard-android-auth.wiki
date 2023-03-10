@@ -12,7 +12,7 @@
 ## Prerequisites
 - Android 23+
 - Before you start using Google Authentication via Firebase, you must [Add Firebase to your project](https://firebase.google.com/docs/android/setup).
-- Finish [configure Google API Console project and setup your project](https://developers.google.com/identity/sign-in/android/start-integrating).
+- Finish [configure Google API Console and setup your project](https://developers.google.com/identity/sign-in/android/start-integrating).
 
 ## Add library
 From project `build.gradle` (or `settings.gradle`), add Jitpack maven
