@@ -12,6 +12,7 @@
 ## Prerequisites
 - Android 23+
 - Before you start using Facebook Authentication with this helper, you must [Add Firebase to your Project](https://firebase.google.com/docs/android/setup).
+- A Facebook application from [Facebook developer site](https://developers.facebook.com/)
 
 ### Create Facebook Application & Link to Firebase project
 - Go to [Facebook developer site](https://developers.facebook.com/) and create your application.
@@ -100,11 +101,18 @@ fun initFacebookSignIn(activity: FragmentActivity) {
     )
 }
 ```
+### Finally, call `signIn` Facebook
+```kt
+fun signIn() {
+    FacebookFirebaseAuth.signIn()
+}
+``` 
 ## SignIn via Facebook LoginButton
 ### Sets LoginButton permissions
 ```kt
 // via FacebookConfig
 initFacebookFirebaseAuth(...) {
+    useFacebookLoginButton = true // required
     readPermissions = listOf("email", "public_profile")
 }
 // or directly
