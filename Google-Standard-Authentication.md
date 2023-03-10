@@ -10,7 +10,7 @@
 
 ## Prerequisites
 - Android 23+
-- Before you start, [configure Google API Console project and setup your project](https://developers.google.com/identity/sign-in/android/start-integrating).
+- Before you start, [configure Google API Console and setup your project](https://developers.google.com/identity/sign-in/android/start-integrating).
 
 ## Add library
 From project `build.gradle` (or `settings.gradle`), add Jitpack maven
