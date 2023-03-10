@@ -10,6 +10,7 @@
 ## Prerequisites
 - Android 23+
 - Before you start using Facebook Authentication with this helper, you must [Create Facebook Application](https://developers.facebook.com/docs/facebook-login/android)
+- A Facebook application from [Facebook developer site](https://developers.facebook.com/)
 
 ### Create Facebook Application
 - Go to [Facebook developer site](https://developers.facebook.com/) and create your application.
@@ -93,11 +94,18 @@ fun initFacebookSignIn(activity: FragmentActivity) {
     )
 }
 ```
+### Finally, call `signIn` Facebook
+```kt
+fun signIn() {
+    FacebookStandardAuth.signIn()
+}
+```
 ## SignIn via Facebook LoginButton
 ### Sets LoginButton permissions
 ```kt
 // via FacebookConfig
 initFacebookAuth(...) {
+    useFacebookLoginButton = true // required
     readPermissions = listOf("email", "public_profile")
 }
 // or directly
