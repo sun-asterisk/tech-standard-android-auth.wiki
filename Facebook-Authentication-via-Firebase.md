@@ -82,22 +82,17 @@ initFacebookFirebaseAuth(
 
 ### Initialize Activity/Fragment with callbacks you want to get authentication result
 
-From your `FragmentActivity` or `Fragment`
+From your `FragmentActivity` or `Fragment`.
 
 ```kt
 fun initFacebookSignIn(activity: FragmentActivity) {
     FacebookFirebaseAuth.initialize(
-        activity,
-        signInCallback = object : SignInCallback {
-            override fun onResult(authResult: AuthResult?, error: Throwable?) {
-                // Handle AuthResult data or error
-            }
-        },
-        signOutCallback = object : SignOutCallback {
-            override fun onResult(error: Throwable?) {
-                // Handle SignOut error if have
-            }
-        },
+         activity,
+         signInCallback = object : SignInCallback<AuthResult> {
+             override fun onResult(data: AuthResult?, error: Throwable?) {
+                  _signInState.value = SocialAuthResult(data = data, error = error)
+             }
+         }
     )
 }
 ```
@@ -200,7 +195,11 @@ fun getFacebookProfile(): Profile? {
 ## SignOut current user
 ```kt
 fun signOut() {
-    FacebookFirebaseAuth.signOut()
+    FacebookFirebaseAuth.signOut(object : SignOutCallback {
+        override fun onResult(error: Throwable?) {
+            _signOutState.value = error
+        }
+    })
 }
 ```
 ## Gets Firebase Multiple Auth Providers UserInfo
