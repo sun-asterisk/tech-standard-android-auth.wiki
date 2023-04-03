@@ -96,6 +96,8 @@ fun initFacebookSignIn(activity: FragmentActivity) {
     )
 }
 ```
+Important Note:
+- Because this client is designed follow `LifecycleObserver`, so call `initialize` method before `Activity or Fragment` falls in `STARTED` state.
 ### Finally, call `signIn` Facebook
 ```kt
 fun signIn() {
