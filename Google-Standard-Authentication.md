@@ -54,24 +54,16 @@ initGoogleAuth(
 fun initGoogleSignIn(activity: FragmentActivity) {
     GoogleStandardAuth.initialize(
         activity,
-        signInCallback = object : SignInCallback {
-            override fun onResult(authResult: AuthResult?, error: Throwable?) {
-                // Handle authentication result or error
-            }
-        },
-        signOutCallback = object : SignOutCallback {
-            override fun onResult(error: Throwable?) {
-                // Handle signOut error if have
-            }
-        },
-        oneTapSignInCallback = object : OneTapSignInCallback {
-            override fun onResult(credential: SignInCredential?, error: Throwable?) {
-                // Handle signIn credential from OneTap Sign-in or error
+        signInCallback = object : SignInCallback<GoogleSignInAccount> {
+            override fun onResult(data: GoogleSignInAccount?, error: Throwable?) {
+                _signInState.value = SocialAuthResult(data = data, error = error)
             }
         }
     )
 }
 ```
+**Important Note:**
+- Because this client is designed follow `LifecycleObserver`, so call initialize method before `Activity or Fragment` falls in `STARTED` state.
 ### Call signIn method
 ```kt
 fun onClick(view: View) {
@@ -133,7 +125,14 @@ fun getUser(): GoogleSignInAccount? {
 ## SignOut current account
 ```kt
 fun signOut(revokeAccess: Boolean) {
-    GoogleStandardAuth.signOut(revokeAccess)
+    GoogleStandardAuth.signOut(
+        revokeAccess = true,
+        signOutCallback = object : SignOutCallback {
+            override fun onResult(error: Throwable?) {
+                _signOutState.value = error
+            }
+        },
+    )
 }
 ```
 ## Check and show OneTap UI
@@ -152,18 +151,19 @@ initGoogleAuth(...) {
 So, this module allows you manually show OneTap Sign-In if needed. [More detail](https://developers.google.com/identity/one-tap/android/get-saved-credentials#disable-one-tap)
 ```kt
 fun showOneTapSignIn() {
-    GoogleStandardAuth.showOneTapSignIn()
-}
-```
-To know whenever user cancel the OneTap Sign-in process
-```kt
-    oneTapSignInCallback = object : OneTapSignInCallback {
+    GoogleStandardAuth.showOneTapSignIn(object : OneTapSignInCallback {
          override fun onResult(credential: SignInCredential?, error: Throwable?) {
-              if (error is CancellationAuthException) {
+             _signInState.value = SocialAuthResult(data = credential, error = error)
+             // TODO: Handle your credentials if needed
+             // https://developers.google.com/identity/one-tap/android/get-saved-credentials#4_handle_the_users_response
+             // NOTE: about Stop displaying OneTap UI if user cancel multiple times
+             // https://developers.google.com/identity/one-tap/android/get-saved-credentials#disable-one-tap
+             if (error is CancellationAuthException) {
                   // memorize this 
-              }
+             }
          }
-    },
+    })
+}
 ```
 ### Notes
 - If a user cancels several OneTap UI prompts in a row, the One Tap client will not prompt the user for the next 24 hours.
