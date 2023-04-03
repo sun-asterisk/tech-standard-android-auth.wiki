@@ -53,19 +53,16 @@ private fun setupGoogleFirebaseAuth() {
 fun initGoogleSignIn(activity: FragmentActivity) {
     GoogleFirebaseAuth.initialize(
         activity,
-        signInCallback = object : SignInCallback {
-            override fun onResult(authResult: AuthResult?, error: Throwable?) {
-                // Handle authentication result or error
-            }
-        },
-        signOutCallback = object : SignOutCallback {
-            override fun onResult(error: Throwable?) {
-                // Handle signOut error if have
+        signInCallback = object : SignInCallback<AuthResult> {
+            override fun onResult(data: AuthResult?, error: Throwable?) {
+                _signInState.value = SocialAuthResult(data = data, error = error)
             }
         },
     )
 }
 ```
+**Important Note:**
+- Because this client is designed follow `LifecycleObserver`, so call `initialize` method before `Activity or Fragment` falls in `STARTED` state.
 ### Call signIn method
 ```kt
 fun onClick(view: View) {
@@ -138,7 +135,11 @@ fun getUser(): FirebaseUser? {
 ## SignOut current user
 ```kt
 fun signOut() {
-    GoogleFirebaseAuth.signOut()
+   GoogleFirebaseAuth.signOut(object : SignOutCallback {
+       override fun onResult(error: Throwable?) {
+           _signOutState.value = error
+       }
+   })
 }
 ```
 ## Gets Firebase Multiple Auth Providers UserInfo
@@ -158,6 +159,12 @@ This module also supports [OneTap Sign-in](https://developers.google.com/identit
 initGoogleAuth(...) {
     enableOneTapSignIn = true
     enableFilterByAuthorizedAccounts = true
+}
+```
+### Check condition and call when needed
+```kt
+if (!viewModel.isSignedIn()) {
+    GoogleFirebaseAuth.showOneTapSignIn()
 }
 ```
 ### Notes
@@ -230,3 +237,4 @@ sequenceDiagram
 | fun signOut(): Unit                                | SignOut current user                          |
 | fun getUser(): FirebaseUser?                       | Gets current user                             |
 | fun getLinkedAccounts(provider: String): UserInfo? | Gets Firebase Multiple Auth Providers UserInfo |
+| fun showOneTapSignIn(): Unit                       | Show OneTap SignIn UI                         |
