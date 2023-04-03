@@ -81,16 +81,11 @@ From your `FragmentActivity` or `Fragment`
 fun initFacebookSignIn(activity: FragmentActivity) {
     FacebookStandardAuth.initialize(
         activity,
-        signInCallback = object : SignInCallback {
-            override fun onResult(accessToken: AccessToken?, error: Throwable?) {
-                // Handle accessToken data or error
-            }
-        },
-        signOutCallback = object : SignOutCallback {
-            override fun onResult(error: Throwable?) {
-                // Handle SignOut error if have
-            }
-        },
+        signInCallback = object : SignInCallback<AccessToken> {
+             override fun onResult(data: AccessToken?, error: Throwable?) {
+                 _signInState.value = SocialAuthResult(data = data, error = error)
+             }
+        }
     )
 }
 ```
@@ -175,7 +170,12 @@ fun getFacebookProfile(): Profile? {
 ## SignOut current user
 ```kt
 fun signOut() {
-    FacebookStandardAuth.signOut()
+    FacebookStandardAuth.signOut(object : SignOutCallback {
+        override fun onResult(error: Throwable?) {
+            // error = null means success
+            _signOutState.value = error
+        }
+    })
 }
 ```
 # Documentation
