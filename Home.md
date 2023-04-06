@@ -44,3 +44,9 @@ dependencies {
 ```
 
 For more installation detail, read each library's wiki.
+
+## Run sample project
+To run sample project, you need provide some info below
+- Add your `google-services.json` to sample `app` folder.
+- Replace social keys in `res/keys.xml`
+
