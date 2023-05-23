@@ -9,6 +9,12 @@ This [Credentials auth library](https://github.com/sun-asterisk/tech-standard-an
 provides a simple way to help you easy to handle credentials authentication and token management.
 Some of features are `signIn`, `signOut`, `refreshToken`...
 
+## [Biometric authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Biometric-authentication)
+This [Biometric authentication library](https://github.com/sun-asterisk/tech-standard-android-auth/tree/master/biometricauth) 
+is a small wrapper `androidx biometric` library which provides a simple way to help you easy to handle biometric authentication. 
+Combine with `Credentials auth library` to support your user to use biometric to sign in.
+
+
 ## [Authentication with Google](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Standard-Authentication)
 There are 2 small libraries built on top of `Firebase authentication` and `Google Sign-In SDK` for android.
 1. With [Firebase authentication](https://github.com/sun-asterisk/tech-standard-android-auth/wiki/Google-Authentication-via-Firebase)
