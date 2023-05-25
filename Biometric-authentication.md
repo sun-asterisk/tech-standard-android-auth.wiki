@@ -37,34 +37,44 @@ dependencies {
 }
 ```
 # Usage
+## Init the biometric authentication configs
+From your Application class, call `initBiometricAuth` method.
+```kt
+initBiometricAuth(allowDeviceCredentials = true) {
+    keystoreAlias = "sample_key_name"
+    keySize = 256
+    algorithm = KeyProperties.KEY_ALGORITHM_AES
+    blockMode = KeyProperties.BLOCK_MODE_CBC
+    padding = KeyProperties.ENCRYPTION_PADDING_PKCS7
+}
+```
 ## Checking supported biometric devices
 To check the device has supported biometric or not
 
 ```kt
-context?.isBiometricAvailable() // support and enrolled
-context?.isBiometricUnAvailable() // not support 
-context?.isBiometricInsecure() // support but insecure
-context?.isBiometricNotEnrolled() // support but not enrolled
+BiometricAuth.isBiometricAvailable() // support and enrolled
+BiometricAuth.isBiometricUnAvailable() // not support 
+BiometricAuth.isBiometricInsecure() // support but insecure
+BiometricAuth.isBiometricNotEnrolled() // support but not enrolled
 ```
 ## Create BiometricPrompt
 
 This help when you prompt the clear biometric description to user when they want to enable biometric authentication or use biometric authentication for login
 
 ```kt
-biometricHelper.createPromptInfo(
+BiometricAuth.createPromptInfo(
    context = requireContext(),
    title = "Biometric Authentication Sample",
    subtitle = "Enable biometric authentication",
    description = "Please complete biometric to enable biometric authentication",
    confirmationRequired = false,
    negativeTextButton = "Cancel",
-   allowDeviceCredentials = true,
 )
 ```
 ## Verify Biometric, encrypt and save authentication data for next login
 To show biometric prompt to user when they want to enable biometric authentication for the next login.
 ```kt
-biometricHelper.processBiometric(
+BiometricAuth.processBiometric(
    fragment = this,
    mode = BiometricMode.ENCRYPT, // encrypt mode
    promptInfo = getBiometricPrompt(),
@@ -76,19 +86,19 @@ When the result is success, you will need to get the `cipher` from result to enc
 ```kt
 if (result is BiometricResult.Success) {
    val cipher = result.getCipher() // get the cipher
-   val data = biometricHelper.encryptData(YOUR_AUTHENTICATION_DATA, cipher) // encrypt data
-   biometricHelper.saveEncryptedData(data) // save encrypted data
+   val data = BiometricAuth.encryptData(YOUR_AUTHENTICATION_DATA, cipher) // encrypt data
+   BiometricAuth.saveEncryptedData(data) // save encrypted data
 }
 or more simple
 if (result is BiometricResult.Success) {
    val cipher = result.getCipher() // get the cipher
-   val data = biometricHelper.encryptAndPersistAuthenticationData(YOUR_AUTHENTICATION_DATA, cipher) {
+   val data = BiometricAuth.encryptAndPersistAuthenticationData(YOUR_AUTHENTICATION_DATA, cipher) {
       // TODO: Unrecoverable error case.
    }
 }
 
 ```
-When the result is failed, you will to check and try to resolve each case of error.
+When the result is failed, you will need to check and try to resolve each case of error.
 ```kt
 // This is an example, you can handle error by your requirement
 // biometric is locked out when attempts failed many times
@@ -101,10 +111,10 @@ if (result is BiometricResult.Error) {
 }
 ```
 ## Verify Biometric and decrypt saved authentication data for login process
-In the next login, user can present their biometric data to do login process. You need to asks user to do that
+In the next login, user can present their biometric data to do login process. You need to ask user to do that
 ```kt
-val biometricPrompt = biometricHelper.createPromptInfo(...) // see create BiometricPrompt
-biometricHelper.processBiometric(
+val biometricPrompt = BiometricAuth.createPromptInfo(...) // see create BiometricPrompt
+BiometricAuth.processBiometric(
     fragment = this,
     mode = BiometricMode.DECRYPT, // decrypt mode
     promptInfo = biometricPrompt,
@@ -117,10 +127,39 @@ When the result is success, you will need to get the `cipher` from result to dec
 if (result is BiometricResult.Success) {
    val clazz = YOUR_AUTHEN_CLASS::class.java
    val cipher = result.getCipher() // get the cipher
-   val savedData = biometricHelper.getEncryptedData() // get the encrypted data
-   val authenData = biometricHelper.decryptData(savedData.ciphertext, cipher, clazz) // decrypted data
+   val savedData = BiometricAuth.getEncryptedData() // get the encrypted data
+   val authenData = BiometricAuth.decryptData(savedData.ciphertext, cipher, clazz) // decrypted data
    // verify authenData to confirm that user can be logged in
 }
 ```
-Like encrypt mode when the result is failed, you will to check and try to resolve each case of error.
+Like encrypt mode when the result is failed, you will need to check and try to resolve each case of error.
 
+# Documentation
+## Flow for biometric authentication
+```mermaid
+flowchart TD
+    A(Open App) --> B(Login Screen)
+    B --> C{Biometrics<br>Enabled?}
+    C --> |Yes| E(Biometric process)
+    C --> |No| D{Enable<br>Biometrics}
+    D --> |No| G(Send<br>username/password<br>to server)
+    D --> |Yes| I(Send<br>username/password<br>to server)
+    G --> H(Server returns<br>tokens)
+    H --> Z(Login Completed)
+    I --> J(Server returns<br>tokens)
+    J --> K(Biometric process)
+    K --> |Success| L(Unlock and gets<br>key from keystore)
+    L --> O(Encrypt token<br>and store it)
+    O --> Z
+    E --> |Success| P(Unlock and gets<br>key from keystore)
+    P --> F(Get encrypted token<br>from storage)
+    F --> M{Decrypt token}
+    M --> |No| Y(End)
+    M --> |Yes|N(Use token<br>as logged in)
+    N-->Z
+    Z --> Y
+```
+Basically, the simplest biometric authentication flow is declared below:
+- When enable biometric authentication, you will need to login via credentials and get the Token (or anything your app and server allow that will use for verifying that user is logged in). 
+- Do encrypt the token and store it in your storage (shared preferences or Sqlite or any where) for the next login
+- In the next login, when user presents their biometric success, retrieve the saved encrypted token from storage and verify it with server.
